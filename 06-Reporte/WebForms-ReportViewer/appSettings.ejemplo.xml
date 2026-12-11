@@ -1,0 +1,7 @@
+<!-- Agrega esto dentro de <configuration> del Web.config del proyecto 5 (CuentaCorriente.Web) -->
+<appSettings>
+  <!-- Direccion del servicio web del Report Server (NO la del portal /Reports) -->
+  <add key="ReportServerUrl" value="http://localhost/ReportServer" />
+  <!-- Carpeta y nombre con que publicaste el reporte -->
+  <add key="ReportPath" value="/CuentaCorriente/EstadoCuenta" />
+</appSettings>
