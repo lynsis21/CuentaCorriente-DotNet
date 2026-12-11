@@ -1,0 +1,26 @@
+<!--
+  Copia SOLO estas partes dentro del Web.config que crea Visual Studio.
+  (El resto del Web.config generado por la plantilla se deja como esta.)
+-->
+<configuration>
+
+  <connectionStrings>
+    <!-- Autenticacion de Windows. Si usas usuario y contrasena de SQL Server:
+         Server=localhost;Database=CuentaCorriente;User Id=...;Password=...; -->
+    <add name="CuentaCorriente"
+         connectionString="Server=localhost;Database=CuentaCorriente;Integrated Security=True;TrustServerCertificate=True"
+         providerName="System.Data.SqlClient" />
+  </connectionStrings>
+
+  <system.web>
+    <!-- SOAP 1.1, SOAP 1.2 y la pagina de documentacion (?WSDL y pagina de prueba) -->
+    <webServices>
+      <protocols>
+        <add name="HttpSoap" />
+        <add name="HttpSoap12" />
+        <add name="Documentation" />
+      </protocols>
+    </webServices>
+  </system.web>
+
+</configuration>

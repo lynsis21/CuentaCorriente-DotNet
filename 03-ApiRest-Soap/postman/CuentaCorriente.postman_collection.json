@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "CuentaCorriente - API REST y SOAP",
+    "description": "Importa este archivo en Postman. Cambia la variable baseUrl por el puerto que use tu proyecto (IIS Express).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:44300" }
+  ],
+  "item": [
+    {
+      "name": "REST - Listar cuentas",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/cuentas" }
+    },
+    {
+      "name": "REST - Obtener cuenta 1 (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/cuentas/1" }
+    },
+    {
+      "name": "REST - Obtener cuenta inexistente (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/cuentas/99999" }
+    },
+    {
+      "name": "REST - Crear cuenta (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/cuentas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero\": \"CC-0100\",\n  \"titular\": \"Cuenta creada desde Postman\",\n  \"moneda\": \"GTQ\",\n  \"saldoInicial\": 250.00\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - Crear cuenta con datos malos (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/cuentas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero\": \"\",\n  \"titular\": \"\",\n  \"moneda\": \"XX\",\n  \"saldoInicial\": -5\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - Registrar deposito (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/cuentas/1/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo\": \"deposito\",\n  \"idCausa\": 1,\n  \"monto\": 100.00,\n  \"descripcion\": \"Deposito de prueba\"\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - Retiro mayor al saldo (400 Saldo insuficiente)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/cuentas/1/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo\": \"retiro\",\n  \"idCausa\": 1,\n  \"monto\": 99999999.00,\n  \"descripcion\": \"Retiro imposible\"\n}"
+        }
+      }
+    },
+    {
+      "name": "REST - Actualizar titular (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/cuentas/1",
+        "body": { "mode": "raw", "raw": "{\n  \"titular\": \"Job Sis (actualizado)\"\n}" }
+      }
+    },
+    {
+      "name": "REST - Desactivar cuenta 2 (DELETE, 204)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/cuentas/2" }
+    },
+    {
+      "name": "SOAP - ConsultarSaldo (cuenta 1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+          { "key": "SOAPAction", "value": "\"http://cuentacorriente.local/ConsultarSaldo\"" }
+        ],
+        "url": "{{baseUrl}}/SaldoService.asmx",
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <ConsultarSaldo xmlns=\"http://cuentacorriente.local/\">\n      <idCuenta>1</idCuenta>\n    </ConsultarSaldo>\n  </soap:Body>\n</soap:Envelope>"
+        }
+      }
+    },
+    {
+      "name": "SOAP - ConsultarSaldo cuenta inexistente (Fault)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+          { "key": "SOAPAction", "value": "\"http://cuentacorriente.local/ConsultarSaldo\"" }
+        ],
+        "url": "{{baseUrl}}/SaldoService.asmx",
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <ConsultarSaldo xmlns=\"http://cuentacorriente.local/\">\n      <idCuenta>99999</idCuenta>\n    </ConsultarSaldo>\n  </soap:Body>\n</soap:Envelope>"
+        }
+      }
+    }
+  ]
+}
