@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="04-Wcf/CuentaCorriente.Wcf.Cliente/CuentaCorriente.Wcf.Cliente.csproj" />
+  <Project Path="04-Wcf/CuentaCorriente.Wcf.Host/CuentaCorriente.Wcf.Host.csproj" />
+  <Project Path="04-Wcf/CuentaCorriente.Wcf/CuentaCorriente.Wcf.csproj" />
+  <Project Path="Compartido/CuentaCorriente.Datos/CuentaCorriente.Datos.csproj" />
+</Solution>
