@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../CuentaCorriente.Logica/CuentaCorriente.Logica.csproj" />
+  <Project Path="CuentaCorriente.Consola.csproj" />
+</Solution>
