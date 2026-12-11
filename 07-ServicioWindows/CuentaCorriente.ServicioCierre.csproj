@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>CuentaCorriente.ServicioCierre</RootNamespace>
+    <AssemblyName>CuentaCorriente.ServicioCierre</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Compartido\CuentaCorriente.Datos\CuentaCorriente.Datos.csproj" />
+    <ProjectReference Include="..\04-Wcf\CuentaCorriente.Wcf\CuentaCorriente.Wcf.csproj" />
+  </ItemGroup>
+
+</Project>
