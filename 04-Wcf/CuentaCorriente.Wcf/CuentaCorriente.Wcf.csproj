@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>CuentaCorriente.Wcf</RootNamespace>
+    <AssemblyName>CuentaCorriente.Wcf</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Compartido\CuentaCorriente.Datos\CuentaCorriente.Datos.csproj" />
+  </ItemGroup>
+
+</Project>

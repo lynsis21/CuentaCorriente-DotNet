@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>CuentaCorriente.Wcf.Cliente</RootNamespace>
+    <AssemblyName>CuentaCorriente.Wcf.Cliente</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ServiceModel" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CuentaCorriente.Wcf\CuentaCorriente.Wcf.csproj" />
+  </ItemGroup>
+
+</Project>
