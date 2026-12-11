@@ -1,0 +1,43 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Resultados de compilacion
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# NuGet
+packages/
+*.nupkg
+
+# Resultados de pruebas y logs
+TestResults/
+*.log
+
+# ASP.NET
+*.publishsettings
+PublishScripts/
+
+# Respaldos de base de datos
+*.bak
+*.mdf
+*.ldf
+
+# Archivos locales con contrasenas o configuracion propia
+appsettings.local.json
+*.secret
+Web.config.local
+App.config.local
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+CV_texto.md
