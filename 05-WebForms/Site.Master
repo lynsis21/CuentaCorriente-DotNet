@@ -1,0 +1,42 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="CuentaCorriente.Web.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Cuenta Corriente</title>
+    <style>
+        body        { font-family: Segoe UI, Arial, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+        .encabezado { background: #1f4e79; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .encabezado h1 { margin: 0; font-size: 20px; }
+        .menu       { background: #e4e9ef; padding: 8px 24px; }
+        .menu a     { margin-right: 18px; color: #1f4e79; text-decoration: none; font-weight: 600; }
+        .contenido  { padding: 24px; max-width: 980px; }
+        table.grid  { border-collapse: collapse; width: 100%; background: #fff; }
+        table.grid th { background: #1f4e79; color: #fff; padding: 8px; text-align: left; }
+        table.grid td { padding: 7px 8px; border-bottom: 1px solid #ddd; }
+        .error      { color: #b00020; font-weight: 600; }
+        .ok         { color: #0a7a2f; font-weight: 600; }
+        .campo      { margin: 10px 0; }
+        .campo label { display: inline-block; width: 120px; }
+    </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="encabezado">
+            <h1>Cuenta Corriente</h1>
+            <asp:Label ID="lblUsuario" runat="server" />
+        </div>
+        <div class="menu">
+            <a href="Default.aspx">Inicio</a>
+            <a href="Cuentas.aspx">Cuentas</a>
+            <a href="Movimientos.aspx">Movimientos</a>
+            <a href="NuevoMovimiento.aspx">Nuevo movimiento</a>
+        </div>
+        <div class="contenido">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+    </form>
+</body>
+</html>

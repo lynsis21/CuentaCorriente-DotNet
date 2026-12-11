@@ -1,0 +1,21 @@
+<!--
+  Copia SOLO estas partes dentro del Web.config que crea Visual Studio.
+-->
+<configuration>
+
+  <connectionStrings>
+    <!-- La cadena de conexion vive aqui y no en el codigo (ver README) -->
+    <add name="CuentaCorriente"
+         connectionString="Server=localhost;Database=CuentaCorriente;Integrated Security=True;TrustServerCertificate=True"
+         providerName="System.Data.SqlClient" />
+  </connectionStrings>
+
+  <system.web>
+    <!-- Sesion de 20 minutos guardada en la memoria del servidor (InProc) -->
+    <sessionState mode="InProc" timeout="20" />
+
+    <!-- El ciclo de vida se ve con Trace="true" en el encabezado de Movimientos.aspx.
+         Quita ese atributo cuando termines de practicar. -->
+  </system.web>
+
+</configuration>
